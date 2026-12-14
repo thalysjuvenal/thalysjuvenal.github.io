@@ -36,12 +36,12 @@
       "role": "Especialista de Sistemas",
       "summary": "ERP (ADVPL/Protheus) y aplicaciones web (Laravel), con foco en la automatización y la integridad de los procesos de Compras, Finanzas, Facturación y Contabilidad.",
       "bullets": {
-        "cnab": "Automaticé la generación de archivos **CNAB 240/400** (estándar bancario brasileño) para **{{cnabBanks}} bancos** y, con una integración REST, la conciliación de cerca de **{{boletosPerMonth}} boletos** (boletos de pago brasileños) **por mes**.",
-        "hours": "El conjunto de automatizaciones de anticipos a proveedores, archivos bancarios CNAB, boletos de pago, Aurum Web y otras áreas eliminó cerca de **{{manualHoursPerMonth}} horas manuales por mes**.",
+        "cnab": "Automaticé la generación de archivos **CNAB 240/400** (estándar bancario brasileño) para **{{cnabBanks}} bancos** y, con una integración REST, la conciliación de cerca de **{{boletosPerMonth}} boletos** (boletos de pago brasileños) **al mes**.",
+        "hours": "El conjunto de automatizaciones de anticipos a proveedores, archivos bancarios CNAB, boletos de pago, Aurum Web y otras áreas eliminó cerca de **{{manualHoursPerMonth}} horas manuales al mes**.",
         "web": "Migré el sistema heredado Aurum a **Aurum Web** y entregué el **Portal de Vagas**, el portal de vacantes de RR. HH.; juntos suman más de **{{webUsers}} usuarios**.",
         "pa": "Automaticé el ciclo de **anticipos a proveedores**: generación vía MSExecAuto (FINA050), compensación con facturas (FINA340) y reversión.",
         "accounting": "Desarrollé una **validación contable reutilizable**, activada por puntos de entrada de Protheus, que impide eliminar documentos ya contabilizados o fuera de la fecha base.",
-        "poui": "Entregué **portales PO UI** integrados a Protheus, implanté pruebas unitarias con **ProBat** y migré rutinas ADVPL a TLPP."
+        "poui": "Entregué **portales PO UI** integrados a Protheus, implementé pruebas unitarias con **ProBat** y migré rutinas ADVPL a TLPP."
       }
     },
     "dna": {
@@ -107,7 +107,7 @@
   "solve": [
     {
       "title": "IA en el desarrollo Protheus",
-      "text": "Proceso, herramientas y capacitación para entregar más rápido. En TOTVS, los requerimientos se entregaron cerca de un {{belowEstimate}}% por debajo del tiempo estimado."
+      "text": "Proceso, herramientas y capacitación para entregar más rápido. En TOTVS, dos requerimientos se entregaron cerca de un {{belowEstimate}}% por debajo del tiempo estimado."
     },
     {
       "title": "Integraciones y automatización financiera",
@@ -162,7 +162,7 @@
         "REST APIs",
         "Angular",
         "TypeScript",
-        "PO UI: pantallas de registro en Protheus",
+        "PO UI: pantallas de mantenimiento de datos en Protheus",
         "Docker"
       ]
     },

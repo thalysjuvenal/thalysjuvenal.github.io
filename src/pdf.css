@@ -28,6 +28,11 @@ a {
   color: inherit;
   text-decoration: none;
 }
+h3 a,
+li a {
+  text-decoration: underline 0.25mm var(--muted);
+  text-underline-offset: 0.8mm;
+}
 strong,
 b {
   font-weight: 600;

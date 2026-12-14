@@ -77,6 +77,14 @@ test('shared totals are never credited to a single system', () => {
   }
 });
 
+test('the summary credits the time saved to two work items, not to all work', () => {
+  const scope = { pt: 'duas demandas', en: 'two work items', es: 'dos requerimientos' };
+  for (const lang of availableLangs()) {
+    const { text } = loadContent(lang).solve.find((item) => item.text.includes('85%'));
+    assert.ok(text.includes(scope[lang]), `${lang}: ${text}`);
+  }
+});
+
 test('no empty text and no forbidden wording', () => {
   for (const lang of availableLangs()) {
     const raw = JSON.stringify(loadContent(lang));

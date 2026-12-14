@@ -107,7 +107,7 @@
   "solve": [
     {
       "title": "AI in Protheus development",
-      "text": "Process, tools and training to deliver faster. At TOTVS, work was delivered about {{belowEstimate}}% below the estimated time."
+      "text": "Process, tools and training to deliver faster. At TOTVS, two work items were delivered about {{belowEstimate}}% below the estimated time."
     },
     {
       "title": "Integrations and finance automation",

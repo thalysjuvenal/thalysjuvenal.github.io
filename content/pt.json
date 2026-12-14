@@ -107,7 +107,7 @@
   "solve": [
     {
       "title": "IA no desenvolvimento Protheus",
-      "text": "Processo, ferramentas e capacitação para entregar mais rápido. Na TOTVS, demandas saíram cerca de {{belowEstimate}}% abaixo do tempo estimado."
+      "text": "Processo, ferramentas e capacitação para entregar mais rápido. Na TOTVS, duas demandas saíram cerca de {{belowEstimate}}% abaixo do tempo estimado."
     },
     {
       "title": "Integrações e automação financeira",
