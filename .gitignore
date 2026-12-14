@@ -1,2 +1,5 @@
 # Local planning documents, never published
 /docs/
+
+/node_modules/
+.DS_Store
