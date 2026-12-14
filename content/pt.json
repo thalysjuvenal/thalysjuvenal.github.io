@@ -2,7 +2,8 @@
   "locale": "pt-BR",
   "role": "Engenheiro de Software Sênior | IA",
   "tagline": "ADVPL/TLPP · TOTVS Protheus · Laravel · Angular/PO UI",
-  "lede": "Aplico **Inteligência Artificial** ao desenvolvimento no ERP TOTVS Protheus, hoje como engenheiro de software na própria **TOTVS**. Criei o **ADVPL-Specialist**, plugin open source com {{stars}} estrelas no GitHub.",
+  "headline": "Aplico **Inteligência Artificial** ao desenvolvimento no ERP Protheus.",
+  "lede": "Hoje sou engenheiro de software na própria **TOTVS**. Criei o **ADVPL-Specialist**, plugin open source com {{stars}} estrelas no GitHub.",
   "profile": [
     "Engenheiro de software com **{{itYears}} anos em TI** e **{{advplYears}} anos em ADVPL/TLPP**, com duas passagens pela TOTVS e projetos para indústria, varejo, bebidas, fintech e consultoria. Passei por infraestrutura, análise e arquitetura antes de me dedicar à engenharia com IA.",
     "Trabalho de ponta a ponta: do ERP a portais web em Laravel e Angular/PO UI, com SQL Server, MySQL e PostgreSQL e integrações REST/SOAP."
@@ -10,9 +11,15 @@
   "metrics": [
     { "value": "{{itYears}} anos", "label": "em TI" },
     { "value": "{{advplYears}} anos", "label": "ADVPL/TLPP" },
-    { "value": "{{stars}} ★", "label": "open source" },
+    { "value": "{{stars}}", "label": "estrelas no GitHub" },
     { "value": "~{{belowEstimate}}%", "label": "abaixo do tempo estimado, com IA" }
   ],
+  "chart": {
+    "title": "Duas demandas na TOTVS: horas estimadas e horas entregues com IA",
+    "demand": "Demanda",
+    "estimated": "Estimado",
+    "delivered": "Entregue"
+  },
   "jobs": {
     "totvs-2026": {
       "role": "Engenheiro de Software Sênior | IA",
@@ -56,7 +63,7 @@
     },
     "pj": {
       "role": "Consultor Protheus",
-      "company": "PJ",
+      "company": "Consultoria PJ",
       "summary": "Contratos simultâneos de desenvolvimento e sustentação do Protheus para cinco clientes.",
       "bullets": {
         "eiti": "**EITI Gestão de TI:** entreguei customizações em Compras, Estoque, Faturamento e Financeiro, integrações e layouts para sistemas externos, com levantamento de requisitos junto a usuários-chave.",
@@ -218,6 +225,13 @@
     "present": "atual",
     "location": "Brasil · remoto",
     "remote": "remoto",
+    "spec": {
+      "profile": "Nome",
+      "role": "Cargo",
+      "proof": "Provas",
+      "stack": "Tecnologias",
+      "contact": "Contato"
+    },
     "sections": {
       "profile": "Perfil",
       "experience": "Experiência",
@@ -232,7 +246,7 @@
     "certificationsTitle": "Certificações",
     "languagesTitle": "Idiomas",
     "verify": "verificar",
-    "portfolio": "portfólio",
+    "portfolio": "Portfólio",
     "pdf": { "protheus": "PDF Protheus", "web-ia": "PDF Web e IA" }
   }
 }

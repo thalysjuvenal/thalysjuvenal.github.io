@@ -35,10 +35,56 @@ test('sections follow the approved order', () => {
   ]);
 });
 
-test('hero shows the current role and both PDFs', () => {
+test('the page has a single h1 with the full name', () => {
+  const titles = [...html('pt').matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((match) => match[1]);
+  assert.deepEqual(titles, ['Thalys Augusto Alves Juvenal']);
+});
+
+test('both PDFs are in the bar that stays on screen', () => {
+  const bar = html('pt').match(/<nav class="bar"[\s\S]*?<\/nav>/)[0];
+  for (const focus of FOCUSES) assert.ok(bar.includes(pdfPath(focus, 'pt')), focus);
+});
+
+test('the spec sheet shows role, proof and contact up front', () => {
   const header = html('pt').match(/<header[\s\S]*<\/header>/)[0];
   assert.match(header, /Engenheiro de Software Sênior \| IA/);
-  for (const focus of FOCUSES) assert.ok(header.includes(pdfPath(focus, 'pt')), focus);
+  assert.match(header, /mailto:thalysaajuvenal@gmail\.com/);
+  for (const { value } of loadContent('pt').metrics) assert.ok(header.includes(value), value);
+});
+
+test('chart labels every value and draws bars on one scale', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(fileUrl(sitePath('pt')).href);
+  const bars = await page.$$eval('.chart .value', (items) =>
+    items.map((item) => ({
+      text: item.textContent.trim(),
+      width: item.querySelector('i').getBoundingClientRect().width,
+    })),
+  );
+  await page.close();
+  assert.deepEqual(
+    bars.map((bar) => bar.text),
+    ['160 h', '20 h', '240 h', '40 h'],
+  );
+  const perHour = bars.map((bar) => bar.width / Number.parseInt(bar.text, 10));
+  for (const ratio of perHour) assert.ok(Math.abs(ratio - perHour[0]) < 0.05, String(perHour));
+});
+
+test('chart values stay inside the chart on a phone', async () => {
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(fileUrl(sitePath('pt')).href);
+  const overflow = await page.$$eval('.chart .value', (items) => {
+    const limit = document.querySelector('.chart').getBoundingClientRect().right;
+    return items.map((item) => {
+      const range = document.createRange();
+      range.selectNodeContents(item);
+      return Math.round(range.getBoundingClientRect().right - limit);
+    });
+  });
+  await page.close();
+  assert.ok(Math.max(...overflow) <= 0, `pixels past the edge: ${overflow}`);
 });
 
 test('every job, client and project reaches the page', () => {

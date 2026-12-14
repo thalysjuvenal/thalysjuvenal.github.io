@@ -52,6 +52,7 @@ export function loadContent(lang) {
   const texts = mapStrings(raw, (text) => fill(text, shared.numbers, raw.locale));
   const { ui } = texts;
   const period = ({ start, end }) => formatPeriod(start, end, ui);
+  const { demandAEstimate, demandAHours, demandBEstimate, demandBHours } = shared.numbers;
 
   return {
     ...texts,
@@ -61,6 +62,13 @@ export function loadContent(lang) {
     contact: shared.contact,
     certifications: shared.certifications,
     order: shared.order,
+    chart: {
+      ...texts.chart,
+      items: [
+        { estimated: demandAEstimate, delivered: demandAHours },
+        { estimated: demandBEstimate, delivered: demandBHours },
+      ],
+    },
     jobs: shared.jobs.map((job) => {
       const { clients: clientRoles, ...jobTexts } = texts.jobs[job.id];
       return {

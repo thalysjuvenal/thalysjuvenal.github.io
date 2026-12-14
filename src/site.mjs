@@ -4,9 +4,7 @@ import { esc, rich } from './html.mjs';
 
 const CSS = readFileSync(new URL('./site.css', import.meta.url), 'utf8');
 const FONTS =
-  'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500;700&display=swap';
-const KEY_TAGS = new Set(['ADVPL', 'TLPP', 'Claude Code', 'PHP', 'Laravel', 'SQL Server']);
-
+  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap';
 /** Path of a language's page, relative to the repository root. */
 export function sitePath(lang) {
   return lang === 'pt' ? 'index.html' : `${lang}/index.html`;
@@ -38,7 +36,7 @@ export function renderSite(content, langs) {
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}">
 <meta name="author" content="${esc(name)}">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#EDF0F3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
@@ -49,63 +47,74 @@ export function renderSite(content, langs) {
 ${CSS}</style>
 </head>
 <body>
-${hero(content, langs, root)}
+${bar(content, langs, root)}
+${hero(content, root)}
 <main class="wrap">
-${sections.map(section).join('\n')}
+${sections.map(([id, title, body]) => `<section id="${id}">\n<h2>${esc(title)}</h2>\n${body}\n</section>`).join('\n')}
 </main>
-<footer>${esc(name)} · ${esc(role)}</footer>
+<footer><div class="wrap">${esc(name)}, ${esc(role)}</div></footer>
 </body>
 </html>
 `;
 }
 
-function hero(content, langs, root) {
-  const { lang, ui, contact } = content;
-  const words = content.name.split(' ');
-  const last = words.pop();
-  const handle = (url) => `/${url.replace(/\/$/, '').split('/').pop()}`;
-  return `<header class="hero">
-<div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">thalys@protheus:~ — <b>career.sh</b></span>${langs.length > 1 ? langSwitch(lang, langs, root) : ''}</div>
-<div class="wrap">
-<div class="hero-top">
-<div class="hero-main">
-<p class="prompt" aria-hidden="true"><span>~</span> $ whoami<i></i></p>
-<h1>${esc(words.join(' '))} <span>${esc(last)}</span></h1>
-<p class="role">${esc(content.role)}</p>
-<p class="tagline">${esc(content.tagline)}</p>
+function bar({ lang, ui }, langs, root) {
+  const anchors = [
+    ['experiencia', ui.sections.experience],
+    ['open-source', ui.sections.openSource],
+    ['competencias', ui.sections.skills],
+  ];
+  const href = (target) => `${root || './'}${target === 'pt' ? '' : `${target}/`}`;
+  const switcher = langs.map(
+    (target) =>
+      `<a href="${href(target)}" hreflang="${target}"${target === lang ? ' aria-current="page"' : ''}>${target.toUpperCase()}</a>`,
+  );
+  return `<nav class="bar"><div class="wrap">
+${anchors.map(([id, title]) => `<a class="sections" href="#${id}">${esc(title)}</a>`).join('\n')}
+${langs.length > 1 ? `<div class="langs">${switcher.join('')}</div>\n` : ''}<div class="pdfs">${FOCUSES.map((focus) => `<a href="${root}${pdfPath(focus, lang)}">${esc(ui.pdf[focus])}</a>`).join('')}</div>
+</div></nav>`;
+}
+
+function hero(content, root) {
+  const { ui, contact, jobs } = content;
+  const lines = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
+  const link = (url, text) => `<a href="${esc(url)}">${esc(text)}</a>`;
+  const cell = (title, body) => `<div><dt>${esc(title)}</dt><dd>${body}</dd></div>`;
+  return `<header class="hero"><div class="wrap">
+<dl class="spec">
+${cell(ui.spec.profile, `<div class="who"><img src="${root}assets/avatar.jpg" alt="" width="84" height="104"><div><h1>${esc(content.name)}</h1>${esc(ui.location)}</div></div>`)}
+${cell(ui.spec.role, `<p class="role">${esc(content.role)}</p>${esc(jobs[0].company)}, ${esc(jobs[0].period)}`)}
+${cell(ui.spec.proof, lines(content.metrics.map(({ value, label }) => esc(`${value} ${label}`))))}
+${cell(ui.spec.stack, lines(content.tagline.split(' · ').map(esc)))}
+${cell(
+  ui.spec.contact,
+  lines([
+    // Lets a narrow column break the address after the @ instead of mid-word.
+    link(`mailto:${contact.email}`, contact.email).replace('@gmail.com</a>', '@<wbr>gmail.com</a>'),
+    link(contact.linkedin, 'LinkedIn'),
+    link(contact.github, 'GitHub'),
+    link(contact.portfolio, ui.portfolio),
+  ]),
+)}
+</dl>
+<div class="say">
+<p class="headline">${rich(content.headline)}</p>
 <p class="lede">${rich(content.lede)}</p>
-<div class="actions">
-${FOCUSES.map((focus) => `<a href="${root}${pdfPath(focus, lang)}">↓ ${esc(ui.pdf[focus])}</a>`).join('\n')}
 </div>
-<div class="contact">
-<a href="mailto:${esc(contact.email)}"><b>@</b> ${esc(contact.email)}</a>
-<a href="${esc(contact.linkedin)}"><b>in</b> ${esc(handle(contact.linkedin))}</a>
-<a href="${esc(contact.github)}"><b>gh</b> ${esc(handle(contact.github))}</a>
-<a href="${esc(contact.portfolio)}"><b>www</b> ${esc(ui.portfolio)}</a>
-<span><b>loc</b> ${esc(ui.location)}</span>
-</div>
-</div>
-<img class="avatar" src="${root}assets/avatar.jpg" alt="${esc(content.name)}" width="132" height="132">
-</div>
-<ul class="metrics">
-${content.metrics.map(({ value, label }) => `<li><strong>${esc(value)}</strong><span>${esc(label)}</span></li>`).join('\n')}
+${chart(content.chart)}
+</div></header>`;
+}
+
+function chart({ title, demand, estimated, delivered, items }) {
+  const max = Math.max(...items.map((item) => item.estimated));
+  const barRow = (label, hours, kind) =>
+    `<span class="series">${esc(label)}</span><span class="value ${kind}"><i style="--share:${(hours / max).toFixed(4)}"></i>${hours} h</span>`;
+  return `<figure class="chart">
+<figcaption>${esc(title)}</figcaption>
+<ul>
+${items.map((item, index) => `<li><span class="demand">${esc(demand)} ${index + 1}</span>${barRow(estimated, item.estimated, 'estimated')}${barRow(delivered, item.delivered, 'delivered')}</li>`).join('\n')}
 </ul>
-</div>
-</header>`;
-}
-
-function langSwitch(current, langs, root) {
-  const href = (lang) => `${root || './'}${lang === 'pt' ? '' : `${lang}/`}`;
-  const link = (lang) =>
-    `<a href="${href(lang)}" hreflang="${lang}"${lang === current ? ' aria-current="page"' : ''}>${lang.toUpperCase()}</a>`;
-  return `<nav class="langs" aria-label="PT EN ES">${langs.map(link).join('')}</nav>`;
-}
-
-function section([id, title, body], index) {
-  return `<section id="${id}">
-<div class="sec-head"><span aria-hidden="true">0${index + 1}</span><h2>${esc(title)}</h2></div>
-${body}
-</section>`;
+</figure>`;
 }
 
 function profile({ profile: paragraphs }) {
@@ -113,77 +122,60 @@ function profile({ profile: paragraphs }) {
 }
 
 function experience({ jobs, earlier, order, ui }) {
-  return `<div class="timeline">
-${jobs.map((job) => jobEntry(job, order.jobs[job.id].site, ui)).join('\n')}
-</div>
-<p class="mini-title">${esc(ui.earlier)}</p>
-<ul class="rows">
-${earlier.map((job) => row(job, `${job.period} · ${job.note}`)).join('\n')}
+  return `${jobs.map((job) => jobRow(job, order.jobs[job.id].site, ui)).join('\n')}
+<h3 class="group-title">${esc(ui.earlier)}</h3>
+<ul class="earlier">
+${earlier.map((job) => `<li class="row"><span class="when">${esc(job.period)}</span><b>${esc(job.company)}</b><span>${esc(job.role)}, ${esc(job.note)}</span></li>`).join('\n')}
 </ul>`;
 }
 
-function jobEntry(job, bulletIds, ui) {
+function jobRow(job, bulletIds, ui) {
   const clients = job.clients
-    ? `\n<ul class="rows clients" aria-label="${esc(ui.clients)}">\n${job.clients.map((client) => row(client, client.period)).join('\n')}\n</ul>`
+    ? `\n<ul class="clients" aria-label="${esc(ui.clients)}">\n${job.clients.map((client) => `<li><span><strong>${esc(client.company)}</strong>, ${esc(client.role)}</span><span class="when">${esc(client.period)}</span></li>`).join('\n')}\n</ul>`
     : '';
-  return `<article class="job">
-<div class="job-head"><h3>${esc(job.role)} · <span>${esc(job.company)}</span></h3><p>${esc(job.period)} · ${esc(job.modality)}</p></div>
-<p class="job-sub">${esc(job.summary)}</p>
+  return `<article class="row">
+<p class="when">${esc(job.period)} <span>${esc(job.modality)}</span></p>
+<h3><span class="company">${esc(job.company)}</span> <span class="job-role">${esc(job.role)}</span></h3>
+<div class="details">
+<p class="summary">${esc(job.summary)}</p>
 <ul class="bullets">
 ${bulletIds.map((id) => `<li>${rich(job.bullets[id])}</li>`).join('\n')}
 </ul>${clients}
+</div>
 </article>`;
 }
 
-function row({ role, company }, detail) {
-  return `<li><b>${esc(role)} · ${esc(company)}</b><span>${esc(detail)}</span></li>`;
-}
-
 function openSource({ projects, order }) {
-  const [main, ...others] = pick(projects, order.projects.site);
-  return `<div class="spotlight">
-<h3>${esc(main.name)}</h3>
-<p>${esc(main.description)}</p>
-<p class="stats">${esc(main.stats)}</p>
-<a href="${esc(main.url)}">${esc(main.url.replace('https://', ''))}</a>
-</div>
-<ul class="grid projects">
-${others.map((project) => `<li><h3><a href="${esc(project.url)}">${esc(project.name)}</a></h3><p>${esc(project.description)}</p></li>`).join('\n')}
-</ul>`;
+  return pick(projects, order.projects.site)
+    .map(({ name, url, description, stats }) => {
+      const extra = stats ? `<p class="stats">${esc(stats)}</p>` : '';
+      return `<div class="row pair${stats ? ' main' : ''}"><h3><a href="${esc(url)}">${esc(name)}</a></h3><div class="details"><p>${esc(description)}</p>${extra}</div></div>`;
+    })
+    .join('\n');
 }
 
 function solve({ solve: items }) {
-  return `<ul class="grid">
+  return `<ul class="solve">
 ${items.map(({ title, text }) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('\n')}
 </ul>`;
 }
 
 function skills({ skills: groups, order }) {
-  const tag = (text) => `<li${KEY_TAGS.has(text) ? ' class="key"' : ''}>${esc(text)}</li>`;
-  return `<div class="skills">
-${pick(groups, order.skills.site)
-  .map(
-    ({ title, tags }) =>
-      `<div><h3 class="mini-title">${esc(title)}</h3><ul class="tags">${tags.map(tag).join('')}</ul></div>`,
-  )
-  .join('\n')}
-</div>`;
+  return pick(groups, order.skills.site)
+    .map(
+      ({ title, tags }) =>
+        `<div class="row pair"><h3>${esc(title)}</h3><p class="details">${esc(tags.join(', '))}</p></div>`,
+    )
+    .join('\n');
 }
 
 function education({ education: courses, certifications, languages, ui }) {
   const item = ({ title, detail, url }) =>
-    `<li><b>${esc(title)}</b>${esc(detail)}${url ? ` · <a href="${esc(url)}">${esc(ui.verify)}</a>` : ''}</li>`;
-  return `<div class="two">
-<div>
-<h3 class="mini-title">${esc(ui.educationTitle)}</h3>
-<ul class="plain">${courses.map(item).join('')}</ul>
-<h3 class="mini-title">${esc(ui.certificationsTitle)}</h3>
-<ul class="plain">${certifications.map(item).join('')}</ul>
-</div>
-<div>
-<h3 class="mini-title">${esc(ui.languagesTitle)}</h3>
-<ul class="plain levels">${languages.map(({ name, level }) => `<li><b>${esc(name)}</b><span>${esc(level)}</span></li>`).join('')}</ul>
-</div>
+    `<li><b>${esc(title)}</b>${esc(detail)}${url ? `, <a href="${esc(url)}">${esc(ui.verify)}</a>` : ''}</li>`;
+  return `<div class="three">
+<div><h3 class="group-title">${esc(ui.educationTitle)}</h3><ul>${courses.map(item).join('')}</ul></div>
+<div><h3 class="group-title">${esc(ui.certificationsTitle)}</h3><ul>${certifications.map(item).join('')}</ul></div>
+<div><h3 class="group-title">${esc(ui.languagesTitle)}</h3><ul class="levels">${languages.map(({ name, level }) => `<li><b>${esc(name)}</b><span>${esc(level)}</span></li>`).join('')}</ul></div>
 </div>`;
 }
 
