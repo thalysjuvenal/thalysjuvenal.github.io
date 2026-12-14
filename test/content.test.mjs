@@ -1,6 +1,28 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { availableLangs, FORBIDDEN, fill, formatPeriod, loadContent } from '../src/content.mjs';
+
+const raw = (lang) =>
+  JSON.parse(readFileSync(new URL(`../content/${lang}.json`, import.meta.url), 'utf8'));
+
+/** Every text of a content file as [path, text], list indexes included. */
+function entries(value, path = '') {
+  if (typeof value === 'string') return [[path, value]];
+  return Object.entries(value).flatMap(([key, item]) => entries(item, `${path}/${key}`));
+}
+
+test('the three languages share the same structure', () => {
+  assert.deepEqual(availableLangs(), ['pt', 'en', 'es']);
+  const paths = (lang) => entries(raw(lang)).map(([path]) => path);
+  for (const lang of ['en', 'es']) assert.deepEqual(paths(lang), paths('pt'), lang);
+});
+
+test('each text uses the same number tokens in every language', () => {
+  const tokens = (lang) =>
+    entries(raw(lang)).map(([path, text]) => [path, (text.match(/\{\{\w+\}\}/g) ?? []).sort()]);
+  for (const lang of availableLangs()) assert.deepEqual(tokens(lang), tokens('pt'), lang);
+});
 
 test('formats periods, including the current job', () => {
   const { ui } = loadContent('pt');

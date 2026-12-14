@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 import { availableLangs, FOCUSES, FORBIDDEN, loadContent } from '../src/content.mjs';
@@ -97,8 +97,43 @@ test('every job, client and project reaches the page', () => {
   for (const { url } of content.projects) assert.ok(page.includes(url), url);
 });
 
+test('every local link and image resolves from each page', () => {
+  for (const lang of availableLangs()) {
+    const base = fileUrl(sitePath(lang));
+    const targets = [...html(lang).matchAll(/(?:href|src)="(?!https?:|mailto:|#)([^"]+)"/g)];
+    for (const [, target] of targets) {
+      const url = new URL(target.endsWith('/') ? `${target}index.html` : target, base);
+      assert.ok(existsSync(url), `${sitePath(lang)} links to missing ${target}`);
+    }
+  }
+});
+
+test('each page links to its PDFs and to every language', () => {
+  for (const lang of availableLangs()) {
+    const page = html(lang);
+    for (const focus of FOCUSES) assert.ok(page.includes(pdfPath(focus, lang)), `${lang} ${focus}`);
+    const linked = [...page.matchAll(/<a [^>]*hreflang="(\w+)"/g)].map((match) => match[1]);
+    assert.deepEqual(linked, availableLangs(), lang);
+  }
+});
+
 test('pages have no forbidden wording', () => {
   for (const lang of availableLangs()) assert.doesNotMatch(html(lang), FORBIDDEN);
+});
+
+test('the top bar respects the page margin on phones', async () => {
+  for (const width of [320, 360]) {
+    const page = await browser.newPage({ viewport: { width, height: 740 } });
+    for (const lang of availableLangs()) {
+      await page.goto(fileUrl(sitePath(lang)).href);
+      const past = await page.evaluate(() => {
+        const right = (selector) => document.querySelector(selector).getBoundingClientRect().right;
+        return Math.round(right('.pdfs a:last-child') - right('.spec'));
+      });
+      assert.ok(past <= 0, `${lang} at ${width}px: ${past}px past the margin`);
+    }
+    await page.close();
+  }
 });
 
 test('no horizontal scroll on a 360px phone', async () => {

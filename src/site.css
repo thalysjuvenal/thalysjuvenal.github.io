@@ -467,11 +467,34 @@ footer {
   }
 }
 @media (max-width: 480px) {
+  .bar .wrap {
+    gap: 6px;
+  }
+  .bar .langs {
+    gap: 2px;
+    margin-left: -5px; /* lines the first language up with the page margin */
+  }
+  .bar .langs a {
+    padding: 6px 5px;
+  }
+  .bar .pdfs {
+    gap: 6px;
+  }
+  .bar .pdfs a {
+    padding: 7px 7px;
+    font-size: 12.5px;
+  }
   .solve {
     grid-template-columns: 1fr;
   }
   .clients li {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 340px) {
+  .bar .pdfs a {
+    padding: 7px 5px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

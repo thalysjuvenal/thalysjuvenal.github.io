@@ -483,11 +483,34 @@ footer {
   }
 }
 @media (max-width: 480px) {
+  .bar .wrap {
+    gap: 6px;
+  }
+  .bar .langs {
+    gap: 2px;
+    margin-left: -5px; /* lines the first language up with the page margin */
+  }
+  .bar .langs a {
+    padding: 6px 5px;
+  }
+  .bar .pdfs {
+    gap: 6px;
+  }
+  .bar .pdfs a {
+    padding: 7px 7px;
+    font-size: 12.5px;
+  }
   .solve {
     grid-template-columns: 1fr;
   }
   .clients li {
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 340px) {
+  .bar .pdfs a {
+    padding: 7px 5px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -505,6 +528,7 @@ footer {
 <a class="sections" href="#experiencia">Experiência</a>
 <a class="sections" href="#open-source">Open source</a>
 <a class="sections" href="#competencias">Competências</a>
+<div class="langs"><a href="./" hreflang="pt" aria-current="page">PT</a><a href="./en/" hreflang="en">EN</a><a href="./es/" hreflang="es">ES</a></div>
 <div class="pdfs"><a href="cv/thalys-augusto-protheus-pt.pdf">PDF Protheus</a><a href="cv/thalys-augusto-web-ia-pt.pdf">PDF Web e IA</a></div>
 </div></nav>
 <header class="hero"><div class="wrap">

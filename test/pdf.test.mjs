@@ -30,7 +30,7 @@ before(async () => {
 });
 after(() => browser.close());
 
-for (const { focus, path, content } of resumes) {
+for (const { lang, focus, path, content } of resumes) {
   const bulletsOf = (job) => content.order.jobs[job.id][focus].map((id) => job.bullets[id]);
 
   test(`${path} is tagged and has at most 2 pages`, () => {
@@ -41,6 +41,14 @@ for (const { focus, path, content } of resumes) {
 
   test(`${path} embeds standard fonts`, () => {
     assert.doesNotMatch(poppler('pdffonts', [file(path)]), /Type 3/);
+  });
+
+  test(`${path} ${lang === 'en' ? 'has no photo' : 'has the photo'}`, () => {
+    const images = poppler('pdfimages', ['-list', file(path)])
+      .trim()
+      .split('\n')
+      .slice(2);
+    assert.equal(images.length > 0, lang !== 'en');
   });
 
   test(`${path} starts the experience on page 1`, () => {
