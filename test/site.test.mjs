@@ -100,7 +100,7 @@ test('every job, client and project reaches the page', () => {
 test('every local link and image resolves from each page', () => {
   for (const lang of availableLangs()) {
     const base = fileUrl(sitePath(lang));
-    const targets = [...html(lang).matchAll(/(?:href|src)="(?!https?:|mailto:|#)([^"]+)"/g)];
+    const targets = [...html(lang).matchAll(/(?:href|src)="(?!https?:|mailto:|data:|#)([^"]+)"/g)];
     for (const [, target] of targets) {
       const url = new URL(target.endsWith('/') ? `${target}index.html` : target, base);
       assert.ok(existsSync(url), `${sitePath(lang)} links to missing ${target}`);
@@ -114,6 +114,58 @@ test('each page links to its PDFs and to every language', () => {
     for (const focus of FOCUSES) assert.ok(page.includes(pdfPath(focus, lang)), `${lang} ${focus}`);
     const linked = [...page.matchAll(/<a [^>]*hreflang="(\w+)"/g)].map((match) => match[1]);
     assert.deepEqual(linked, availableLangs(), lang);
+  }
+});
+
+test('search engines can tell the languages apart', () => {
+  const site = 'https://thalysjuvenal.github.io/';
+  const home = { pt: site, en: `${site}en/`, es: `${site}es/` };
+  for (const lang of availableLangs()) {
+    const page = html(lang);
+    assert.ok(page.includes(`<link rel="canonical" href="${home[lang]}">`), lang);
+    const alternates = [
+      ...page.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g),
+    ].map(([, code, url]) => [code, url]);
+    assert.deepEqual(alternates, [
+      ['pt-BR', home.pt],
+      ['en', home.en],
+      ['es', home.es],
+      ['x-default', home.pt],
+    ]);
+  }
+});
+
+test('each page has its own share image, 1200 by 630', () => {
+  for (const lang of availableLangs()) {
+    const path = `assets/og-${lang}.png`;
+    const url = `https://thalysjuvenal.github.io/${path}`;
+    assert.ok(html(lang).includes(`<meta property="og:image" content="${url}">`), lang);
+    assert.ok(html(lang).includes('<meta name="twitter:card" content="summary_large_image">'));
+    const png = readFileSync(fileUrl(path));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], path);
+  }
+});
+
+test('structured data describes the person and the current job', () => {
+  for (const lang of availableLangs()) {
+    const json = html(lang).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+    const person = JSON.parse(json);
+    assert.equal(person['@type'], 'Person');
+    assert.equal(person.worksFor.name, 'TOTVS');
+    assert.equal(person.jobTitle, loadContent(lang).role);
+  }
+});
+
+test('structured data cannot close its own script tag', () => {
+  const content = { ...loadContent('pt'), role: '</script><b>' };
+  const page = renderSite(content, availableLangs());
+  const json = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  assert.equal(JSON.parse(json).jobTitle, '</script><b>');
+});
+
+test('pages carry an inline icon', () => {
+  for (const lang of availableLangs()) {
+    assert.match(html(lang), /<link rel="icon" href="data:image\/svg\+xml,[^"]+">/);
   }
 });
 

@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { availableLangs, FOCUSES, loadContent } from './content.mjs';
+import { captureOgImage, ogPath, renderOgImage } from './og.mjs';
 import { PRINT_PAGE, printPdf, renderResume } from './pdf.mjs';
 import { pdfPath, renderSite, sitePath } from './site.mjs';
 
@@ -18,6 +19,7 @@ try {
   for (const lang of langs) {
     const content = loadContent(lang);
     outputs.set(sitePath(lang), renderSite(content, langs));
+    outputs.set(ogPath(lang), await captureOgImage(page, renderOgImage(content)));
     for (const focus of FOCUSES) {
       // English-speaking recruiters usually prefer resumes without a photo.
       const html = renderResume(content, focus, lang === 'en' ? null : avatar);

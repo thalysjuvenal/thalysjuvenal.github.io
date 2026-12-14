@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { FOCUSES } from './content.mjs';
 import { esc, rich } from './html.mjs';
+import { OG_SIZE, ogPath } from './og.mjs';
 
 const CSS = readFileSync(new URL('./site.css', import.meta.url), 'utf8');
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap';
+const HREFLANG = { pt: 'pt-BR', en: 'en', es: 'es' };
+const ICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1238e0" d="M0 0h64v64H0z"/><path fill="#fff" d="M13 14h38v10H37v27H27V24H13z"/></svg>')}`;
+
 /** Path of a language's page, relative to the repository root. */
 export function sitePath(lang) {
   return lang === 'pt' ? 'index.html' : `${lang}/index.html`;
@@ -37,9 +41,8 @@ export function renderSite(content, langs) {
 <meta name="description" content="${esc(meta.description)}">
 <meta name="author" content="${esc(name)}">
 <meta name="theme-color" content="#EDF0F3">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(meta.title)}">
-<meta property="og:description" content="${esc(meta.description)}">
+${shareTags(content, langs)}
+<link rel="icon" href="${ICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${esc(FONTS)}">
@@ -56,6 +59,35 @@ ${sections.map(([id, title, body]) => `<section id="${id}">\n<h2>${esc(title)}</
 </body>
 </html>
 `;
+}
+
+/** Canonical address, language alternatives, link preview and structured data. */
+function shareTags({ lang, meta, name, role, tagline, siteUrl, contact, jobs }, langs) {
+  const absolute = (path) => esc(new URL(path, siteUrl).href);
+  const home = (target) => absolute(target === 'pt' ? '' : `${target}/`);
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name,
+    jobTitle: role,
+    worksFor: { '@type': 'Organization', name: jobs[0].company },
+    url: siteUrl,
+    knowsAbout: tagline.split(' · '),
+    sameAs: [contact.linkedin, contact.github, contact.portfolio],
+  };
+  return `<link rel="canonical" href="${home(lang)}">
+${langs.map((target) => `<link rel="alternate" hreflang="${HREFLANG[target]}" href="${home(target)}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${home('pt')}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${home(lang)}">
+<meta property="og:title" content="${esc(meta.title)}">
+<meta property="og:description" content="${esc(meta.description)}">
+<meta property="og:image" content="${absolute(ogPath(lang))}">
+<meta property="og:image:width" content="${OG_SIZE.width}">
+<meta property="og:image:height" content="${OG_SIZE.height}">
+<meta property="og:image:alt" content="${esc(`${name}, ${role}`)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(person).replaceAll('<', '\\u003c')}</script>`;
 }
 
 function bar({ lang, ui }, langs, root) {
