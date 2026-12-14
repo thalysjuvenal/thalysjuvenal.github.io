@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import { availableLangs, FOCUSES, FORBIDDEN, loadContent } from '../src/content.mjs';
 import { printPdf, renderResume } from '../src/pdf.mjs';
 import { pdfPath } from '../src/site.mjs';
+import { fingerprints, renderSources } from '../src/sources.mjs';
 
 const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const squash = (text) => text.replace(/\*\*|\s+/g, '');
@@ -89,6 +90,14 @@ for (const { lang, focus, path, content } of resumes) {
     }
   });
 }
+
+test('PDFs and share images were built from the current sources', () => {
+  const built = JSON.parse(readFileSync(file('src/fingerprints.json'), 'utf8'));
+  const current = fingerprints(renderSources());
+  assert.deepEqual(Object.keys(built), Object.keys(current), 'run npm run build');
+  const outdated = Object.keys(current).filter((path) => built[path] !== current[path]);
+  assert.deepEqual(outdated, [], `${outdated.join(', ')} outdated: run npm run build`);
+});
 
 test('the old PDF link serves the current Protheus resume', () => {
   assert.ok(
