@@ -1,0 +1,134 @@
+{
+  "name": "Thalys Augusto Alves Juvenal",
+  "siteUrl": "https://thalysjuvenal.github.io/",
+  "contact": {
+    "email": "thalysaajuvenal@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/thalysjuvenal/",
+    "github": "https://github.com/thalysjuvenal",
+    "portfolio": "https://www.self.so/thalys-augusto"
+  },
+  "numbers": {
+    "itYears": "12+",
+    "advplYears": "6+",
+    "stars": "200+",
+    "forks": "40+",
+    "demandAHours": 20,
+    "demandAEstimate": 160,
+    "demandBHours": 40,
+    "demandBEstimate": 240,
+    "belowEstimate": 85,
+    "teamTrained": 7,
+    "cnabBanks": 5,
+    "boletosPerMonth": 1000,
+    "manualHoursPerMonth": 650,
+    "webUsers": 120,
+    "integrations": 60,
+    "dnaClients": 12,
+    "dnaMonths": 18,
+    "devsMentored": 3
+  },
+  "jobs": [
+    { "id": "totvs-2026", "company": "TOTVS", "start": "2026-06", "end": null },
+    { "id": "tedesco", "company": "Tedesco", "start": "2025-08", "end": "2026-06" },
+    { "id": "dna", "company": "DNA Consulty", "start": "2024-02", "end": "2025-07" },
+    { "id": "totvs-2023", "company": "TOTVS", "start": "2023-02", "end": "2024-01" },
+    {
+      "id": "pj",
+      "start": "2020-11",
+      "end": "2023-01",
+      "clients": [
+        { "id": "eiti", "company": "EITI Gestão de TI", "start": "2022-02", "end": "2023-01" },
+        { "id": "britvic", "company": "Britvic Brasil", "start": "2021-04", "end": "2022-03" },
+        { "id": "saque", "company": "Saque e Pague", "start": "2021-07", "end": "2021-11" },
+        { "id": "samcorp", "company": "Samcorp Solution", "start": "2020-11", "end": "2021-06" },
+        { "id": "astoria", "company": "Astoria Máquinas", "start": "2020-12", "end": "2021-02" }
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "id": "imperial",
+      "company": "Cervejaria Cidade Imperial",
+      "start": "2020-01",
+      "end": "2020-11"
+    },
+    { "id": "rad", "company": "RAD Tecnologia", "start": "2019-04", "end": "2019-10" },
+    { "id": "kemigas", "company": "Grupo Kemigas", "start": "2018-11", "end": "2019-04" },
+    { "id": "nexa", "company": "Nexa Tecnologia", "start": "2014-09", "end": "2018-10" },
+    { "id": "cenibra", "company": "Cenibra", "start": "2014-03", "end": "2014-08" }
+  ],
+  "projects": [
+    {
+      "id": "advpl-specialist",
+      "name": "ADVPL-Specialist",
+      "url": "https://github.com/thalysjuvenal/advpl-specialist"
+    },
+    {
+      "id": "aurum",
+      "name": "Aurum Filament Theme",
+      "url": "https://github.com/thalysjuvenal/aurum-filament-theme"
+    },
+    {
+      "id": "leitor-probat",
+      "name": "Leitor ProBat",
+      "url": "https://thalysjuvenal.github.io/leitor-probat/"
+    },
+    { "id": "sdulite", "name": "SDULite", "url": "https://thalysjuvenal.github.io/sdulite/" },
+    {
+      "id": "animalia",
+      "name": "Filament AnimaliaDS Theme",
+      "url": "https://github.com/thalysjuvenal/filament-animalia-theme"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "AI Fluency: Framework & Foundations",
+      "detail": "Anthropic Education (2026)",
+      "url": "https://verify.skilljar.com/c/ptsm5mmrp2dr"
+    },
+    {
+      "title": "Introduction to Agent Skills",
+      "detail": "Anthropic Education (2026)",
+      "url": "https://verify.skilljar.com/c/v99g9ag4g36a"
+    }
+  ],
+  "order": {
+    "jobs": {
+      "totvs-2026": {
+        "site": ["estimates", "process", "plugin", "products", "tlpp"],
+        "protheus": ["estimates", "process", "products", "plugin", "tlpp"],
+        "web-ia": ["estimates", "process", "plugin", "products"]
+      },
+      "tedesco": {
+        "site": ["cnab", "hours", "web", "pa", "accounting", "poui"],
+        "protheus": ["cnab", "hours", "accounting", "pa", "poui"],
+        "web-ia": ["web", "poui", "hours", "cnab"]
+      },
+      "dna": {
+        "site": ["integrations", "portal", "standards"],
+        "protheus": ["integrations", "standards", "portal"],
+        "web-ia": ["portal", "integrations", "standards"]
+      },
+      "totvs-2023": {
+        "site": ["support", "core"],
+        "protheus": ["support", "core"],
+        "web-ia": ["support"]
+      },
+      "pj": {
+        "site": ["eiti", "britvic"],
+        "protheus": ["eiti", "britvic"],
+        "web-ia": ["eiti"]
+      }
+    },
+    "projects": {
+      "site": ["advpl-specialist", "aurum", "leitor-probat", "sdulite", "animalia"],
+      "protheus": ["advpl-specialist", "leitor-probat", "sdulite"],
+      "web-ia": ["advpl-specialist", "aurum", "animalia"]
+    },
+    "skills": {
+      "site": ["protheus", "ia", "modulos", "web", "dados", "arquitetura", "ferramentas"],
+      "protheus": ["protheus", "ia", "modulos", "web", "dados", "arquitetura", "ferramentas"],
+      "web-ia": ["ia", "web", "dados", "arquitetura", "protheus", "modulos", "ferramentas"]
+    }
+  }
+}

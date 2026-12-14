@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thalys Augusto | Ingeniero de Software Sénior, IA y TOTVS Protheus</title>
+<meta name="description" content="Ingeniero de Software Sénior | IA en TOTVS. 12+ años en TI y 6+ años en ADVPL/TLPP. Creador de ADVPL-Specialist, plugin de IA para Protheus.">
+<meta name="author" content="Thalys Augusto Alves Juvenal">
+<meta name="theme-color" content="#EDF0F3">
+<link rel="canonical" href="https://thalysjuvenal.github.io/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://thalysjuvenal.github.io/">
+<link rel="alternate" hreflang="en" href="https://thalysjuvenal.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://thalysjuvenal.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://thalysjuvenal.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thalysjuvenal.github.io/es/">
+<meta property="og:title" content="Thalys Augusto | Ingeniero de Software Sénior, IA y TOTVS Protheus">
+<meta property="og:description" content="Ingeniero de Software Sénior | IA en TOTVS. 12+ años en TI y 6+ años en ADVPL/TLPP. Creador de ADVPL-Specialist, plugin de IA para Protheus.">
+<meta property="og:image" content="https://thalysjuvenal.github.io/assets/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thalys Augusto Alves Juvenal, Ingeniero de Software Sénior | IA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Thalys Augusto Alves Juvenal","jobTitle":"Ingeniero de Software Sénior | IA","worksFor":{"@type":"Organization","name":"TOTVS"},"url":"https://thalysjuvenal.github.io/","knowsAbout":["ADVPL/TLPP","TOTVS Protheus","Laravel","Angular/PO UI"],"sameAs":["https://www.linkedin.com/in/thalysjuvenal/","https://github.com/thalysjuvenal","https://www.self.so/thalys-augusto"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%231238e0%22%20d%3D%22M0%200h64v64H0z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M13%2014h38v10H37v27H27V24H13z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root {
+  --ink: #0e1a2b;
+  --blue: #1238e0;
+  --pale: #edf0f3;
+  --line: #bcc5cf;
+  --muted: #55616f;
+  --baseline: #7b899c; /* chart: estimated hours, deliberately gray */
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --gutter: clamp(20px, 3vw, 44px);
+  --label: 170px;
+  --name: 290px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  font:
+    400 16px / 1.55 "Archivo",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  word-spacing: 0.07em; /* Archivo kerns the space after P and T too tightly */
+  -webkit-font-smoothing: antialiased;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+strong {
+  font-weight: 600;
+}
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* bar that stays on screen: sections, languages and PDFs */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--pale);
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+  min-height: 56px;
+}
+.bar a {
+  text-decoration: none;
+}
+.bar .langs {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.bar .langs a {
+  padding: 6px 7px;
+}
+.bar .langs a[aria-current] {
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+}
+.bar .pdfs {
+  display: flex;
+  gap: 8px;
+}
+.bar .pdfs:first-of-type {
+  margin-left: auto;
+}
+.bar .pdfs a {
+  padding: 8px 13px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bar .pdfs a:first-child,
+.bar .pdfs a:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.bar .pdfs a:first-child:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* spec sheet, statement and chart */
+.hero {
+  background: var(--pale);
+}
+.spec {
+  display: grid;
+  grid-template-columns: 1.45fr 1.15fr 1.2fr 0.95fr 1.25fr;
+  gap: 0 24px;
+  padding-top: 22px;
+}
+.spec > div {
+  border-top: 2px solid var(--ink);
+  padding: 11px 0 26px;
+}
+.spec dt,
+.group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 9px;
+}
+.spec dd {
+  font: 400 13.5px / 1.65 var(--mono);
+  overflow-wrap: anywhere;
+}
+.spec .who {
+  display: flex;
+  gap: 16px;
+}
+.spec img {
+  flex-shrink: 0;
+  width: 84px;
+  height: 104px;
+  object-fit: cover;
+  object-position: 50% 62%;
+  filter: grayscale(1);
+}
+h1,
+.spec .role {
+  font:
+    600 22px / 1.15 "Archivo",
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.spec .role {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.say {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 28px 56px;
+  align-items: end;
+  padding: 60px 0 56px;
+}
+.headline {
+  font-size: clamp(36px, 5.5vw, 84px);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.headline strong {
+  color: var(--blue);
+}
+.lede {
+  font-size: 18px;
+  max-width: 42ch;
+}
+.chart {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 44px;
+}
+.chart figcaption {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.chart ul {
+  display: grid;
+  gap: 18px;
+}
+.chart li {
+  display: grid;
+  grid-template-columns: var(--label) 92px 1fr;
+  gap: 2px 14px;
+  align-items: center;
+  font: 400 13.5px / 1.5 var(--mono);
+}
+.chart .series {
+  grid-column: 2;
+  color: var(--muted);
+}
+.chart .demand + .series {
+  grid-column: auto;
+}
+.chart .value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chart i {
+  flex-shrink: 0;
+  width: calc((100% - 56px) * var(--share)); /* 56px: room for the value */
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: var(--baseline);
+  transform-origin: left;
+  animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.chart .delivered i {
+  background: var(--blue);
+  animation-delay: 0.35s;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* sections */
+section {
+  padding-top: 76px;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+}
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 56px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 17px;
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--label) var(--name) 1fr;
+  gap: 8px 28px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 30px;
+}
+.row > * {
+  min-width: 0;
+}
+.row .when {
+  font: 400 13.5px / 1.7 var(--mono);
+  color: var(--muted);
+  padding-top: 4px;
+}
+.row .when span {
+  display: block;
+}
+.company {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--blue);
+}
+.job-role {
+  display: block;
+  margin-top: 5px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.details {
+  max-width: 78ch;
+}
+.summary {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.bullets li + li {
+  margin-top: 9px;
+}
+.clients {
+  margin-top: 18px;
+}
+.clients li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 18px;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 15px;
+}
+.clients .when {
+  font-size: 13px;
+  padding: 0;
+}
+.group-title {
+  border-top: 2px solid var(--ink);
+  padding-top: 11px;
+  margin: 14px 0 12px;
+}
+.earlier .row {
+  padding: 9px 0;
+  font-size: 15.5px;
+}
+.earlier b {
+  font-weight: 600;
+}
+
+/* rows that name something on the left and describe it on the right */
+.pair {
+  grid-template-columns: calc(var(--label) + var(--name) + 28px) 1fr;
+  padding: 15px 0 17px;
+}
+.pair h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pair.main {
+  padding: 24px 0 30px;
+}
+.pair.main h3 {
+  font-size: clamp(26px, 2.9vw, 38px);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.stats {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.solve {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 24px;
+}
+.solve li {
+  border-top: 2px solid var(--ink);
+  padding-top: 13px;
+}
+.solve h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.three {
+  display: grid;
+  grid-template-columns: 1.25fr 1.25fr 1fr;
+  gap: 24px;
+}
+.three .group-title {
+  margin-top: 0;
+}
+.three li + li {
+  margin-top: 13px;
+}
+.three b {
+  display: block;
+  font-weight: 600;
+}
+.three .levels li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.levels span {
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 84px;
+  padding: 24px 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14.5px;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --label: 140px;
+    --name: 210px;
+  }
+  .spec {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .spec > div:first-child {
+    grid-column: span 2;
+  }
+  .solve {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .bar .sections {
+    display: none;
+  }
+  .bar .wrap {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bar .pdfs a {
+    padding: 7px 10px;
+    font-size: 13.5px;
+  }
+  .spec {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+  .say,
+  .profile,
+  .row,
+  .pair,
+  .three {
+    grid-template-columns: 1fr;
+  }
+  .say {
+    padding: 34px 0 38px;
+  }
+  .chart li {
+    grid-template-columns: 78px 1fr;
+  }
+  .chart .demand {
+    grid-column: 1 / -1;
+    font-weight: 500;
+  }
+  .chart .series,
+  .chart .demand + .series {
+    grid-column: 1;
+  }
+  section {
+    padding-top: 56px;
+  }
+  .row .when span {
+    display: inline;
+  }
+  .row .when span::before {
+    content: "· ";
+  }
+  .earlier .row {
+    gap: 0;
+  }
+}
+@media (max-width: 480px) {
+  .bar .wrap {
+    gap: 6px;
+  }
+  .bar .langs {
+    gap: 2px;
+    margin-left: -5px; /* lines the first language up with the page margin */
+  }
+  .bar .langs a {
+    padding: 6px 5px;
+  }
+  .bar .pdfs {
+    gap: 6px;
+  }
+  .bar .pdfs a {
+    padding: 7px 7px;
+    font-size: 12.5px;
+  }
+  .solve {
+    grid-template-columns: 1fr;
+  }
+  .clients li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 340px) {
+  .bar .pdfs a {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .chart i {
+    animation: none;
+  }
+}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="wrap">
+<a class="sections" href="#experiencia">Experiencia</a>
+<a class="sections" href="#open-source">Open source</a>
+<a class="sections" href="#competencias">Competencias</a>
+<div class="langs"><a href="../" hreflang="pt">PT</a><a href="../en/" hreflang="en">EN</a><a href="../es/" hreflang="es" aria-current="page">ES</a></div>
+<div class="pdfs"><a href="../cv/thalys-augusto-protheus-es.pdf">PDF Protheus</a><a href="../cv/thalys-augusto-web-ia-es.pdf">PDF Web e IA</a></div>
+</div></nav>
+<header class="hero"><div class="wrap">
+<dl class="spec">
+<div><dt>Nombre</dt><dd><div class="who"><img src="../assets/avatar.jpg" alt="" width="84" height="104"><div><h1>Thalys Augusto Alves Juvenal</h1>Brasil · remoto</div></div></dd></div>
+<div><dt>Cargo</dt><dd><p class="role">Ingeniero de Software Sénior | IA</p>TOTVS, jun 2026 – actualidad</dd></div>
+<div><dt>En cifras</dt><dd><ul><li>12+ años en TI</li><li>6+ años ADVPL/TLPP</li><li>200+ estrellas en GitHub</li><li>~85% por debajo del tiempo estimado, con IA</li></ul></dd></div>
+<div><dt>Tecnologías</dt><dd><ul><li>ADVPL/TLPP</li><li>TOTVS Protheus</li><li>Laravel</li><li>Angular/PO UI</li></ul></dd></div>
+<div><dt>Contacto</dt><dd><ul><li><a href="mailto:thalysaajuvenal@gmail.com">thalysaajuvenal@<wbr>gmail.com</a></li><li><a href="https://www.linkedin.com/in/thalysjuvenal/">LinkedIn</a></li><li><a href="https://github.com/thalysjuvenal">GitHub</a></li><li><a href="https://www.self.so/thalys-augusto">Portafolio</a></li></ul></dd></div>
+</dl>
+<div class="say">
+<p class="headline">Aplico <strong>Inteligencia Artificial</strong> al desarrollo en el ERP Protheus.</p>
+<p class="lede">Protheus es el ERP de <strong>TOTVS</strong>, empresa brasileña de software de gestión, donde hoy soy ingeniero de software. Creé <strong>ADVPL-Specialist</strong>, un plugin open source con 200+ estrellas en GitHub.</p>
+</div>
+<figure class="chart">
+<figcaption>Dos requerimientos en TOTVS: horas estimadas y horas entregadas con IA</figcaption>
+<ul>
+<li><span class="demand">Requerimiento 1</span><span class="series">Estimado</span><span class="value estimated"><i style="--share:0.6667"></i>160 h</span><span class="series">Entregado</span><span class="value delivered"><i style="--share:0.0833"></i>20 h</span></li>
+<li><span class="demand">Requerimiento 2</span><span class="series">Estimado</span><span class="value estimated"><i style="--share:1.0000"></i>240 h</span><span class="series">Entregado</span><span class="value delivered"><i style="--share:0.1667"></i>40 h</span></li>
+</ul>
+</figure>
+</div></header>
+<main class="wrap">
+<section id="perfil">
+<h2>Perfil</h2>
+<div class="profile"><p>Ingeniero de software con <strong>12+ años en TI</strong> y <strong>6+ años en ADVPL/TLPP</strong>, los lenguajes del ERP brasileño Protheus, con dos etapas en su fabricante, TOTVS, y proyectos para industria, retail, bebidas, fintech y consultoría. Pasé por infraestructura, análisis y arquitectura antes de dedicarme a la ingeniería con IA.</p><p>Trabajo de punta a punta: del ERP a portales web en Laravel y Angular/PO UI, con SQL Server, MySQL y PostgreSQL e integraciones REST/SOAP.</p></div>
+</section>
+<section id="experiencia">
+<h2>Experiencia</h2>
+<article class="row">
+<p class="when">jun 2026 – actualidad <span>remoto</span></p>
+<h3><span class="company">TOTVS</span> <span class="job-role">Ingeniero de Software Sénior | IA</span></h3>
+<div class="details">
+<p class="summary">Ingeniería de software con IA en el equipo de Retail del fabricante del ERP Protheus.</p>
+<ul class="bullets">
+<li>Entregué en <strong>20 y 40 horas</strong> requerimientos con estimación oficial de 160 y 240 horas, cerca de un <strong>85% por debajo de lo previsto</strong>, en mantenimiento, legislación y mejoras en el equipo de Retail.</li>
+<li>Definí el <strong>proceso de desarrollo con IA</strong> y capacité a <strong>7 personas</strong>, que hoy trabajan con él.</li>
+<li>Uso a diario <strong>ADVPL-Specialist</strong>, el plugin que creé, junto con otros agentes y skills de IA.</li>
+<li>Desarrollo en ADVPL/TLPP, con IA, en los proyectos <strong>Equals</strong> (conciliación de ventas con tarjeta de crédito, débito y Pix, el sistema brasileño de pagos instantáneos) y <strong>CrossSell</strong> (plataforma de IA para mejorar las ventas de Retail en Protheus).</li>
+<li>Migro rutinas ADVPL a <strong>TLPP orientado a objetos</strong>.</li>
+</ul>
+</div>
+</article>
+<article class="row">
+<p class="when">ago 2025 – jun 2026 <span>remoto</span></p>
+<h3><span class="company">Tedesco</span> <span class="job-role">Especialista de Sistemas</span></h3>
+<div class="details">
+<p class="summary">ERP (ADVPL/Protheus) y aplicaciones web (Laravel), con foco en la automatización y la integridad de los procesos de Compras, Finanzas, Facturación y Contabilidad.</p>
+<ul class="bullets">
+<li>Automaticé la generación de archivos <strong>CNAB 240/400</strong> (estándar bancario brasileño) para <strong>5 bancos</strong> y, con una integración REST, la conciliación de cerca de <strong>1.000 boletos</strong> (boletos de pago brasileños) <strong>al mes</strong>.</li>
+<li>El conjunto de automatizaciones de anticipos a proveedores, archivos bancarios CNAB, boletos de pago, Aurum Web y otras áreas eliminó cerca de <strong>650 horas manuales al mes</strong>.</li>
+<li>Migré el sistema heredado Aurum a <strong>Aurum Web</strong> y entregué el <strong>Portal de Vagas</strong>, el portal de vacantes de RR. HH.; juntos suman más de <strong>120 usuarios</strong>.</li>
+<li>Automaticé el ciclo de <strong>anticipos a proveedores</strong>: generación vía MSExecAuto (FINA050), compensación con facturas (FINA340) y reversión.</li>
+<li>Desarrollé una <strong>validación contable reutilizable</strong>, activada por puntos de entrada de Protheus, que impide eliminar documentos ya contabilizados o fuera de la fecha base.</li>
+<li>Entregué <strong>portales PO UI</strong> integrados a Protheus, implementé pruebas unitarias con <strong>ProBat</strong> y migré rutinas ADVPL a TLPP.</li>
+</ul>
+</div>
+</article>
+<article class="row">
+<p class="when">feb 2024 – jul 2025 <span>remoto</span></p>
+<h3><span class="company">DNA Consulty</span> <span class="job-role">Arquitecto de Sistemas</span></h3>
+<div class="details">
+<p class="summary">Diseño e implementación de arquitecturas de ERP y aplicaciones web (ADVPL/Protheus y Laravel) para múltiples clientes.</p>
+<ul class="bullets">
+<li>Entregué cerca de <strong>60 integraciones</strong> entre el ERP y sistemas externos (REST/SOAP, bases de datos y archivos) para <strong>12 clientes</strong> en 18 meses.</li>
+<li>Desarrollé un <strong>portal de ventas en Laravel</strong> para un cliente de la consultora.</li>
+<li>Definí la arquitectura y los estándares de desarrollo (TLPP/OOP, Git y code review), migré rutinas ADVPL a TLPP y orienté a <strong>3 desarrolladores</strong>.</li>
+</ul>
+</div>
+</article>
+<article class="row">
+<p class="when">feb 2023 – ene 2024 <span>remoto</span></p>
+<h3><span class="company">TOTVS</span> <span class="job-role">Analista de Sistemas Sénior</span></h3>
+<div class="details">
+<p class="summary">Soporte y desarrollo en ADVPL/Protheus para clientes corporativos, en el propio fabricante del ERP.</p>
+<ul class="bullets">
+<li>Resolví <strong>tickets de diversos módulos</strong> y desarrollé personalizaciones y puntos de entrada, preservando el core y el framework del producto.</li>
+<li>Profundicé mi <strong>dominio del core y del framework de Protheus</strong> al trabajar dentro del fabricante.</li>
+</ul>
+</div>
+</article>
+<article class="row">
+<p class="when">nov 2020 – ene 2023 <span>remoto</span></p>
+<h3><span class="company">Contratista independiente</span> <span class="job-role">Consultor Protheus</span></h3>
+<div class="details">
+<p class="summary">Contratos simultáneos de desarrollo y soporte de Protheus para cinco clientes.</p>
+<ul class="bullets">
+<li><strong>EITI Gestão de TI:</strong> entregué personalizaciones en Compras, Inventario, Facturación y Finanzas, integraciones y layouts para sistemas externos, con relevamiento de requisitos junto a usuarios clave.</li>
+<li><strong>Britvic Brasil</strong> (multinacional de bebidas): realicé personalizaciones en Facturación, Inventario, Compras y Finanzas, apoyé obligaciones fiscales brasileñas (factura electrónica NF-e y declaraciones digitales SPED) y entregué informes gerenciales.</li>
+</ul>
+<ul class="clients" aria-label="Clientes">
+<li><span><strong>EITI Gestão de TI</strong>, Especialista de Sistemas</span><span class="when">feb 2022 – ene 2023</span></li>
+<li><span><strong>Britvic Brasil</strong>, Analista de Sistemas Protheus</span><span class="when">abr 2021 – mar 2022</span></li>
+<li><span><strong>Saque e Pague</strong>, Desarrollador ADVPL</span><span class="when">jul 2021 – nov 2021</span></li>
+<li><span><strong>Samcorp Solution</strong>, Analista Sénior</span><span class="when">nov 2020 – jun 2021</span></li>
+<li><span><strong>Astoria Máquinas</strong>, Analista Protheus</span><span class="when">dic 2020 – feb 2021</span></li>
+</ul>
+</div>
+</article>
+<h3 class="group-title">Experiencias anteriores</h3>
+<ul class="earlier">
+<li class="row"><span class="when">ene 2020 – nov 2020</span><b>Cervejaria Cidade Imperial</b><span>Analista Sénior, industria de bebidas</span></li>
+<li class="row"><span class="when">abr 2019 – oct 2019</span><b>RAD Tecnologia</b><span>Team Leader, liderazgo de implementación de ERP</span></li>
+<li class="row"><span class="when">nov 2018 – abr 2019</span><b>Grupo Kemigas</b><span>Coordinador de Tecnología, infraestructura, redes y bases de datos</span></li>
+<li class="row"><span class="when">sep 2014 – oct 2018</span><b>Nexa Tecnologia</b><span>Analista de Infraestructura, SQL Server, AD, ITIL</span></li>
+<li class="row"><span class="when">mar 2014 – ago 2014</span><b>Cenibra</b><span>Asistente de TI, soporte y migración de sistema operativo</span></li>
+</ul>
+</section>
+<section id="open-source">
+<h2>Open source</h2>
+<div class="row pair main"><h3><a href="https://github.com/thalysjuvenal/advpl-specialist">ADVPL-Specialist</a></h3><div class="details"><p>Plugin de IA para desarrollo ADVPL/TLPP en Claude Code, con agentes, comandos y skills para generación de código, migración, diagnóstico y documentación de rutinas.</p><p class="stats">200+ estrellas y 40+ forks en GitHub</p></div></div>
+<div class="row pair"><h3><a href="https://github.com/thalysjuvenal/aurum-filament-theme">Aurum Filament Theme</a></h3><div class="details"><p>Tema y kit de interfaz para paneles FilamentPHP v5.</p></div></div>
+<div class="row pair"><h3><a href="https://thalysjuvenal.github.io/leitor-probat/">Leitor ProBat</a></h3><div class="details"><p>Página que lee el resultado de las pruebas TLPP (ProBat) y agrupa las fallas por causa raíz.</p></div></div>
+<div class="row pair"><h3><a href="https://thalysjuvenal.github.io/sdulite/">SDULite</a></h3><div class="details"><p>Editor SQLite en el navegador para consultores Protheus, sin instalación.</p></div></div>
+<div class="row pair"><h3><a href="https://github.com/thalysjuvenal/filament-animalia-theme">Filament AnimaliaDS Theme</a></h3><div class="details"><p>Tema de la comunidad que aplica AnimaliaDS a Filament 4 y 5, sin vínculo con TOTVS.</p></div></div>
+</section>
+<section id="solucoes">
+<h2>Lo que resuelvo</h2>
+<ul class="solve">
+<li><h3>IA en el desarrollo Protheus</h3><p>Proceso, herramientas y capacitación para entregar más rápido. En TOTVS, dos requerimientos se entregaron cerca de un 85% por debajo del tiempo estimado.</p></li>
+<li><h3>Integraciones y automatización financiera</h3><p>CNAB, boletos de pago y conciliación con menos trabajo manual. Cerca de 60 integraciones entregadas en DNA Consulty y 5 bancos atendidos en Tedesco.</p></li>
+<li><h3>Modernización de ADVPL a TLPP</h3><p>Rutinas procedurales reescritas con orientación a objetos en TOTVS, Tedesco y DNA Consulty. ADVPL-Specialist automatiza parte de la migración.</p></li>
+<li><h3>Portales web integrados al ERP</h3><p>Laravel, Angular y PO UI para llevar procesos de Protheus al navegador, como Aurum Web y los portales de Tedesco.</p></li>
+</ul>
+</section>
+<section id="competencias">
+<h2>Competencias</h2>
+<div class="row pair"><h3>ERP TOTVS Protheus</h3><p class="details">ADVPL, TLPP, MVC, Puntos de entrada, WSRESTFUL, MSExecAuto, Embedded SQL, Archivos bancarios CNAB 240/400, NF-e (factura electrónica brasileña), ProBat</p></div>
+<div class="row pair"><h3>IA en el desarrollo</h3><p class="details">Claude Code, Agentes de IA, Skills y plugins, Proceso de desarrollo con IA</p></div>
+<div class="row pair"><h3>Módulos de Protheus</h3><p class="details">Compras, Finanzas, Facturación, Inventario, Contabilidad, Factura electrónica / Fiscal</p></div>
+<div class="row pair"><h3>Desarrollo web</h3><p class="details">PHP, Laravel, FilamentPHP, REST APIs, Angular, TypeScript, PO UI: pantallas de mantenimiento de datos en Protheus, Docker</p></div>
+<div class="row pair"><h3>Bases de datos</h3><p class="details">SQL Server, MySQL, PostgreSQL, Oracle, Optimización de consultas, Stored Procedures, Modelado, ETL</p></div>
+<div class="row pair"><h3>Arquitectura y prácticas</h3><p class="details">Clean Architecture, Integraciones REST/SOAP, Jobs / Schedule, Git, Code Review, ITIL</p></div>
+<div class="row pair"><h3>Herramientas</h3><p class="details">Developer Studio, VS Code, SSMS / DBeaver, Postman / Insomnia, GitHub, GitLab CI/CD</p></div>
+</section>
+<section id="formacao">
+<h2>Formación, certificaciones e idiomas</h2>
+<div class="three">
+<div><h3 class="group-title">Formación académica</h3><ul><li><b>Tecnólogo en Análisis y Desarrollo de Sistemas</b>PUC Minas (2020–2022)</li><li><b>Técnico en Administración de Empresas</b>Escola Técnica de Formação Gerencial / SEBRAE (2010)</li></ul></div>
+<div><h3 class="group-title">Certificaciones</h3><ul><li><b>AI Fluency: Framework &amp; Foundations</b>Anthropic Education (2026), <a href="https://verify.skilljar.com/c/ptsm5mmrp2dr">verificar</a></li><li><b>Introduction to Agent Skills</b>Anthropic Education (2026), <a href="https://verify.skilljar.com/c/v99g9ag4g36a">verificar</a></li></ul></div>
+<div><h3 class="group-title">Idiomas</h3><ul class="levels"><li><b>Portugués</b><span>nativo</span></li><li><b>Inglés</b><span>técnico (lectura)</span></li><li><b>Español</b><span>en aprendizaje</span></li></ul></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Thalys Augusto Alves Juvenal, Ingeniero de Software Sénior | IA</div></footer>
+</body>
+</html>

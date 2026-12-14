@@ -1,0 +1,252 @@
+{
+  "locale": "pt-BR",
+  "role": "Engenheiro de Software Sênior | IA",
+  "tagline": "ADVPL/TLPP · TOTVS Protheus · Laravel · Angular/PO UI",
+  "headline": "Aplico **Inteligência Artificial** ao desenvolvimento no ERP Protheus.",
+  "lede": "Hoje sou engenheiro de software na própria **TOTVS**. Criei o **ADVPL-Specialist**, plugin open source com {{stars}} estrelas no GitHub.",
+  "profile": [
+    "Engenheiro de software com **{{itYears}} anos em TI** e **{{advplYears}} anos em ADVPL/TLPP**, com duas passagens pela TOTVS e projetos para indústria, varejo, bebidas, fintech e consultoria. Passei por infraestrutura, análise e arquitetura antes de me dedicar à engenharia com IA.",
+    "Trabalho de ponta a ponta: do ERP a portais web em Laravel e Angular/PO UI, com SQL Server, MySQL e PostgreSQL e integrações REST/SOAP."
+  ],
+  "metrics": [
+    { "value": "{{itYears}} anos", "label": "em TI" },
+    { "value": "{{advplYears}} anos", "label": "ADVPL/TLPP" },
+    { "value": "{{stars}}", "label": "estrelas no GitHub" },
+    { "value": "~{{belowEstimate}}%", "label": "abaixo do tempo estimado, com IA" }
+  ],
+  "chart": {
+    "title": "Duas demandas na TOTVS: horas estimadas e horas entregues com IA",
+    "demand": "Demanda",
+    "estimated": "Estimado",
+    "delivered": "Entregue"
+  },
+  "jobs": {
+    "totvs-2026": {
+      "role": "Engenheiro de Software Sênior | IA",
+      "summary": "Engenharia de software com IA no time de Varejo da fabricante do ERP Protheus.",
+      "bullets": {
+        "estimates": "Entreguei em **{{demandAHours}} e {{demandBHours}} horas** demandas com estimativa oficial de {{demandAEstimate}} e {{demandBEstimate}} horas, cerca de **{{belowEstimate}}% abaixo do previsto**, em manutenção, legislação e melhoria no time de Varejo.",
+        "process": "Defini o **processo de desenvolvimento com IA** e capacitei **{{teamTrained}} pessoas**, que hoje trabalham com ele.",
+        "plugin": "Uso no dia a dia o **ADVPL-Specialist**, plugin que criei, com outros agentes e skills de IA.",
+        "products": "Desenvolvo em ADVPL/TLPP, com IA, nos projetos **Equals** (conciliação de vendas com cartão de crédito, débito e Pix) e **CrossSell** (plataforma de IA para melhorar as vendas do Varejo no ERP Protheus).",
+        "tlpp": "Migro rotinas ADVPL para **TLPP orientado a objetos**."
+      }
+    },
+    "tedesco": {
+      "role": "Especialista de Sistemas",
+      "summary": "ERP (ADVPL/Protheus) e aplicações web (Laravel), com foco em automação e integridade dos processos de Compras, Financeiro, Faturamento e Contabilidade.",
+      "bullets": {
+        "cnab": "Automatizei a geração de **CNAB 240/400 para {{cnabBanks}} bancos** e, com uma integração REST, a conciliação de cerca de **{{boletosPerMonth}} boletos por mês**.",
+        "hours": "O conjunto das automações de Pagamento Antecipado, CNAB, boletos, Aurum Web e outros setores eliminou cerca de **{{manualHoursPerMonth}} horas manuais por mês**.",
+        "web": "Migrei o sistema legado Aurum para o **Aurum Web** e entreguei o **Portal de Vagas** do RH; juntos, os dois somam mais de **{{webUsers}} usuários**.",
+        "pa": "Automatizei o ciclo de **Pagamento Antecipado**: geração via MSExecAuto (FINA050), compensação PA × NF (FINA340) e estorno.",
+        "accounting": "Desenvolvi uma **Validação Contábil reutilizável**, acionada por Pontos de Entrada, que impede excluir documentos já contabilizados ou fora da data-base.",
+        "poui": "Entreguei **portais PO UI** integrados ao Protheus, implantei testes unitários com **ProBat** e migrei rotinas ADVPL para TLPP."
+      }
+    },
+    "dna": {
+      "role": "Arquiteto de Sistemas",
+      "summary": "Desenho e implementação de arquiteturas de ERP e aplicações web (ADVPL/Protheus e Laravel) para múltiplos clientes.",
+      "bullets": {
+        "integrations": "Entreguei cerca de **{{integrations}} integrações** entre o ERP e sistemas externos (REST/SOAP, banco de dados e arquivos) para **{{dnaClients}} clientes** em {{dnaMonths}} meses.",
+        "portal": "Desenvolvi um **portal de vendas em Laravel** para um cliente da consultoria.",
+        "standards": "Defini arquitetura e padrões de desenvolvimento (TLPP/OOP, Git e code review), migrei rotinas ADVPL para TLPP e orientei **{{devsMentored}} desenvolvedores**."
+      }
+    },
+    "totvs-2023": {
+      "role": "Analista de Sistemas Sênior",
+      "summary": "Suporte e desenvolvimento em ADVPL/Protheus para clientes corporativos, na própria fabricante do ERP.",
+      "bullets": {
+        "support": "Resolvi **chamados em diversos módulos** e desenvolvi customizações e pontos de entrada, preservando o core e o framework do produto.",
+        "core": "Aprofundei o **domínio do core e do framework do Protheus** trabalhando dentro da fabricante."
+      }
+    },
+    "pj": {
+      "role": "Consultor Protheus",
+      "company": "Consultoria PJ",
+      "summary": "Contratos simultâneos de desenvolvimento e sustentação do Protheus para cinco clientes.",
+      "bullets": {
+        "eiti": "**EITI Gestão de TI:** entreguei customizações em Compras, Estoque, Faturamento e Financeiro, integrações e layouts para sistemas externos, com levantamento de requisitos junto a usuários-chave.",
+        "britvic": "**Britvic Brasil** (multinacional de bebidas): realizei customizações em Faturamento, Estoque, Compras e Financeiro, apoiei obrigações fiscais (NF-e/SPED) e entreguei relatórios gerenciais."
+      },
+      "clients": {
+        "eiti": "Especialista de Sistemas",
+        "britvic": "Analista de Sistemas Protheus",
+        "saque": "Desenvolvedor ADVPL",
+        "samcorp": "Analista Sênior",
+        "astoria": "Analista Protheus"
+      }
+    }
+  },
+  "earlier": {
+    "imperial": { "role": "Analista Sênior", "note": "indústria de bebidas" },
+    "rad": { "role": "Team Leader", "note": "liderança de implantação ERP" },
+    "kemigas": {
+      "role": "Coordenador de Tecnologia",
+      "note": "infraestrutura, redes e banco de dados"
+    },
+    "nexa": { "role": "Analista de Infraestrutura", "note": "SQL Server, AD, ITIL" },
+    "cenibra": { "role": "Assistente de TI", "note": "suporte e migração de sistema operacional" }
+  },
+  "projects": {
+    "advpl-specialist": {
+      "description": "Plugin de IA para desenvolvimento ADVPL/TLPP no Claude Code, com agentes, comandos e skills para geração de código, migração, diagnóstico e documentação de rotinas.",
+      "stats": "{{stars}} estrelas e {{forks}} forks no GitHub"
+    },
+    "aurum": { "description": "Tema e kit de interface para painéis FilamentPHP v5." },
+    "leitor-probat": {
+      "description": "Página que lê o resultado dos testes TLPP (ProBat) e agrupa as falhas pela causa raiz."
+    },
+    "sdulite": {
+      "description": "Editor SQLite no navegador para consultores Protheus, sem instalação."
+    },
+    "animalia": {
+      "description": "Tema da comunidade que aplica o AnimaliaDS ao Filament 4 e 5, sem vínculo com a TOTVS."
+    }
+  },
+  "solve": [
+    {
+      "title": "IA no desenvolvimento Protheus",
+      "text": "Processo, ferramentas e capacitação para entregar mais rápido. Na TOTVS, duas demandas saíram cerca de {{belowEstimate}}% abaixo do tempo estimado."
+    },
+    {
+      "title": "Integrações e automação financeira",
+      "text": "CNAB, boletos e conciliação com menos trabalho manual. Cerca de {{integrations}} integrações entregues na DNA Consulty e {{cnabBanks}} bancos atendidos na Tedesco."
+    },
+    {
+      "title": "Modernização de ADVPL para TLPP",
+      "text": "Rotinas procedurais reescritas com orientação a objetos na TOTVS, na Tedesco e na DNA Consulty. O ADVPL-Specialist automatiza parte da migração."
+    },
+    {
+      "title": "Portais web integrados ao ERP",
+      "text": "Laravel, Angular e PO UI para levar processos do Protheus ao navegador, como o Aurum Web e os portais da Tedesco."
+    }
+  ],
+  "skills": {
+    "protheus": {
+      "title": "ERP TOTVS Protheus",
+      "tags": [
+        "ADVPL",
+        "TLPP",
+        "MVC",
+        "Pontos de Entrada",
+        "WSRESTFUL",
+        "MSExecAuto",
+        "Embedded SQL",
+        "CNAB 240/400",
+        "NF-e",
+        "ProBat"
+      ]
+    },
+    "ia": {
+      "title": "IA no desenvolvimento",
+      "tags": [
+        "Claude Code",
+        "Agentes de IA",
+        "Skills e plugins",
+        "Processo de desenvolvimento com IA"
+      ]
+    },
+    "modulos": {
+      "title": "Módulos do Protheus",
+      "tags": ["Compras", "Financeiro", "Faturamento", "Estoque", "Contabilidade", "NF-e / Fiscal"]
+    },
+    "web": {
+      "title": "Desenvolvimento web",
+      "tags": [
+        "PHP",
+        "Laravel",
+        "FilamentPHP",
+        "REST APIs",
+        "Angular",
+        "TypeScript",
+        "PO UI: telas de cadastro no Protheus",
+        "Docker"
+      ]
+    },
+    "dados": {
+      "title": "Banco de dados",
+      "tags": [
+        "SQL Server",
+        "MySQL",
+        "PostgreSQL",
+        "Oracle",
+        "Tuning de consultas",
+        "Stored Procedures",
+        "Modelagem",
+        "ETL"
+      ]
+    },
+    "arquitetura": {
+      "title": "Arquitetura e práticas",
+      "tags": [
+        "Clean Architecture",
+        "Integrações REST/SOAP",
+        "Jobs / Schedule",
+        "Git",
+        "Code Review",
+        "ITIL"
+      ]
+    },
+    "ferramentas": {
+      "title": "Ferramentas",
+      "tags": [
+        "Developer Studio",
+        "VS Code",
+        "SSMS / DBeaver",
+        "Postman / Insomnia",
+        "GitHub",
+        "GitLab CI/CD"
+      ]
+    }
+  },
+  "education": [
+    {
+      "title": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+      "detail": "PUC Minas (2020–2022)"
+    },
+    {
+      "title": "Técnico em Administração de Empresas",
+      "detail": "Escola Técnica de Formação Gerencial / SEBRAE (2010)"
+    }
+  ],
+  "languages": [
+    { "name": "Português", "level": "nativo" },
+    { "name": "Inglês", "level": "técnico (leitura)" },
+    { "name": "Espanhol", "level": "em aprendizado" }
+  ],
+  "meta": {
+    "title": "Thalys Augusto | Engenheiro de Software Sênior, IA e TOTVS Protheus",
+    "description": "Engenheiro de Software Sênior | IA na TOTVS. {{itYears}} anos em TI e {{advplYears}} anos em ADVPL/TLPP. Criador do ADVPL-Specialist, plugin de IA para Protheus."
+  },
+  "ui": {
+    "months": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    "periodTemplate": "{month}/{year}",
+    "present": "atual",
+    "location": "Brasil · remoto",
+    "remote": "remoto",
+    "spec": {
+      "profile": "Nome",
+      "role": "Cargo",
+      "proof": "Provas",
+      "stack": "Tecnologias",
+      "contact": "Contato"
+    },
+    "sections": {
+      "profile": "Perfil",
+      "experience": "Experiência",
+      "openSource": "Open source",
+      "solve": "O que eu resolvo",
+      "skills": "Competências",
+      "education": "Formação, certificações e idiomas"
+    },
+    "clients": "Clientes",
+    "earlier": "Experiências anteriores",
+    "educationTitle": "Formação acadêmica",
+    "certificationsTitle": "Certificações",
+    "languagesTitle": "Idiomas",
+    "verify": "verificar",
+    "portfolio": "Portfólio",
+    "pdf": { "protheus": "PDF Protheus", "web-ia": "PDF Web e IA" }
+  }
+}
